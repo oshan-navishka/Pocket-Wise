@@ -118,7 +118,7 @@ export default function StatisticsScreen() {
     );
   }
 
-  const budget = profile?.budget ?? 15000;
+  const budget = profile?.budget ?? 0;
   const showBudgetCard = mode === "month" && isToday(anchor, "month") && budget > 0;
   const budgetPercent =
     budget > 0 ? Math.min(Math.round((stats.total / budget) * 100), 100) : 0;

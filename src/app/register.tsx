@@ -22,7 +22,7 @@ import {
 import { auth, db } from "../services/firebase";
 import { getAuthErrorMessage } from "../utils/authErrors";
 
-const DEFAULT_BUDGET = 15000;
+const DEFAULT_BUDGET = 0;
 
 export default function RegisterScreen() {
   const [name, setName] = useState("");

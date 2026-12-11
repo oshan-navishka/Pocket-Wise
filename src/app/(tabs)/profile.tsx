@@ -86,7 +86,7 @@ export default function ProfileScreen() {
     setHandledOpenParam(params.open);
     if (params.open.startsWith("budget")) {
       setModalError("");
-      setBudgetInput(String(profile?.budget ?? 15000));
+      setBudgetInput(String(profile?.budget ?? 0));
       setPaysheetResult(null);
       setModalMode("budget");
     }
@@ -101,7 +101,7 @@ export default function ProfileScreen() {
       setConfirmNewPassword("");
     }
     if (mode === "budget") {
-      setBudgetInput(String(profile?.budget ?? 15000));
+      setBudgetInput(String(profile?.budget ?? 0));
       setPaysheetResult(null);
     }
     setModalMode(mode);
@@ -264,7 +264,7 @@ export default function ProfileScreen() {
   const handleSaveBudget = async () => {
     if (!user || scanningPaysheet) return;
     const budget = Number(budgetInput);
-    if (!budgetInput.trim() || Number.isNaN(budget) || budget <= 0) {
+    if (!budgetInput.trim() || Number.isNaN(budget) || budget < 0) {
       setModalError("Enter a valid amount.");
       return;
     }
@@ -401,7 +401,7 @@ export default function ProfileScreen() {
             <View style={styles.settingsText}>
               <Text style={styles.settingsLabel}>Monthly Budget</Text>
               <Text style={styles.settingsValue}>
-                {formatCurrency(profile?.budget ?? 15000)}
+                {formatCurrency(profile?.budget ?? 0)}
               </Text>
             </View>
             <Text style={styles.settingsChevron}>›</Text>

@@ -47,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           uid: user.uid,
           name: data?.name ?? user.displayName ?? "User",
           email: data?.email ?? user.email ?? "",
-          budget: data?.budget ?? 15000,
+          budget: data?.budget ?? 0,
           photoURL: data?.photoURL ?? undefined,
         });
       },
@@ -56,7 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           uid: user.uid,
           name: user.displayName ?? "User",
           email: user.email ?? "",
-          budget: 15000,
+          budget: 0,
         });
       }
     );

@@ -41,7 +41,8 @@ export interface BillScanResult {
 
 export interface ScanBillRequest {
   imageBase64: string;
-  availableCategories: string[];
+  mimeType?: string;
+  availableCategories?: string[];
 }
 
 export interface ScanBillResponse {
@@ -60,4 +61,19 @@ export interface PaysheetScanResult {
   totalDeductions?: number;
   employer?: string;
   payPeriod?: string;
+}
+
+export interface ScanPaysheetRequest {
+  imageBase64: string;
+  mimeType?: string;
+}
+
+export interface ScanPaysheetResponse {
+  success: true;
+  result: PaysheetScanResult;
+}
+
+export interface ScanPaysheetError {
+  success: false;
+  error: string;
 }

@@ -60,10 +60,11 @@ export default function HomeScreen() {
     };
   }, [expenses]);
 
-  const budget = profile?.budget ?? 15000;
+  const budget = profile?.budget ?? 0;
   const remaining = Math.max(budget - totalSpent, 0);
-  const usagePercent = Math.min(Math.round((totalSpent / budget) * 100), 100);
-  const overBudget = totalSpent > budget;
+  const usagePercent =
+    budget > 0 ? Math.min(Math.round((totalSpent / budget) * 100), 100) : 0;
+  const overBudget = budget > 0 && totalSpent > budget;
 
   const handleDelete = (expense: Expense) => {
     Alert.alert("Delete Expense", `Delete "${expense.title}"?`, [
