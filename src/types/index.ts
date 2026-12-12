@@ -5,6 +5,7 @@ export interface UserProfile {
   budget: number;
   photoURL?: string;
   createdAt?: Date;
+  hasSeenOnboarding?: boolean;
 }
 
 export interface Expense {

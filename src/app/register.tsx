@@ -70,9 +70,10 @@ export default function RegisterScreen() {
         email: email.trim(),
         budget: DEFAULT_BUDGET,
         createdAt: new Date(),
+        hasSeenOnboarding: false,
       });
 
-      router.replace("/(tabs)/home");
+      router.replace("/onboarding" as any);
     } catch (err) {
       setError(getAuthErrorMessage(err));
     } finally {

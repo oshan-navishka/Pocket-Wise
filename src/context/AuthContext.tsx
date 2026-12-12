@@ -49,6 +49,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           email: data?.email ?? user.email ?? "",
           budget: data?.budget ?? 0,
           photoURL: data?.photoURL ?? undefined,
+          // Field absent on existing users → treat as true (already done).
+          hasSeenOnboarding: data?.hasSeenOnboarding ?? true,
         });
       },
       () => {

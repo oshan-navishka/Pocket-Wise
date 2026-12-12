@@ -4,9 +4,10 @@ import { Colors } from "../constants/theme";
 import { useAuth } from "../context/AuthContext";
 
 export default function Index() {
-  const { user, loading } = useAuth();
+  const { user, profile, loading } = useAuth();
 
-  if (loading) {
+  // Wait for Firebase auth state and the initial Firestore profile snapshot.
+  if (loading || (user && !profile)) {
     return (
       <View style={styles.container}>
         <ActivityIndicator size="large" color={Colors.primary} />
@@ -14,7 +15,15 @@ export default function Index() {
     );
   }
 
-  return <Redirect href={user ? "/(tabs)/home" : "/login"} />;
+  if (!user) return <Redirect href="/login" />;
+
+  // profile.hasSeenOnboarding is false only for newly registered users.
+  // Existing users whose documents lack the field default to true in AuthContext.
+  if (profile?.hasSeenOnboarding === false) {
+    return <Redirect href={"/onboarding" as any} />;
+  }
+
+  return <Redirect href="/(tabs)/home" />;
 }
 
 const styles = StyleSheet.create({
