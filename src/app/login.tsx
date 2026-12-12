@@ -89,6 +89,14 @@ export default function LoginScreen() {
             secureTextEntry
           />
 
+          <TouchableOpacity
+            onPress={() => router.push("/forgot-password" as any)}
+            activeOpacity={0.7}
+            style={styles.forgotRow}
+          >
+            <Text style={styles.forgotText}>Forgot Password?</Text>
+          </TouchableOpacity>
+
           {error ? <Text style={styles.error}>{error}</Text> : null}
 
           <PrimaryButton
@@ -164,6 +172,16 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: Spacing.xs,
+  },
+  forgotRow: {
+    alignSelf: "flex-end",
+    marginTop: Spacing.xs,
+    marginBottom: Spacing.sm,
+  },
+  forgotText: {
+    color: Colors.primary,
+    fontWeight: "600",
+    fontSize: 14,
   },
   link: {
     textAlign: "center",
