@@ -24,8 +24,6 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { db } from "../services/firebase";
 
-// ─── Slide data ────────────────────────────────────────────────────────────────
-
 type IconName = React.ComponentProps<typeof Ionicons>["name"];
 
 interface Slide {
@@ -76,11 +74,7 @@ const SLIDES: Slide[] = [
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
-// ── Stable refs that FlatList requires to be constant across renders ──────────
-// These must live outside the component so they are never re-created.
 const VIEWABILITY_CONFIG = { viewAreaCoveragePercentThreshold: 50 };
-
-// ─── Dot indicator ─────────────────────────────────────────────────────────────
 
 interface DotsProps {
   total: number;
@@ -110,8 +104,6 @@ function Dots({ total, activeIndex, onPress }: DotsProps) {
   );
 }
 
-// ─── Component ─────────────────────────────────────────────────────────────────
-
 export default function OnboardingScreen() {
   const { user } = useAuth();
 
@@ -120,7 +112,6 @@ export default function OnboardingScreen() {
 
   const isLast = activeIndex === SLIDES.length - 1;
 
-  // ── finish / skip ────────────────────────────────────────────────────────────
   const finish = useCallback(async () => {
     if (user) {
       await updateDoc(doc(db, "users", user.uid), { hasSeenOnboarding: true });
@@ -128,7 +119,6 @@ export default function OnboardingScreen() {
     router.replace("/(tabs)/home");
   }, [user]);
 
-  // ── navigation ───────────────────────────────────────────────────────────────
   const goTo = useCallback((index: number) => {
     flatListRef.current?.scrollToIndex({ index, animated: true });
     setActiveIndex(index);
@@ -146,9 +136,6 @@ export default function OnboardingScreen() {
     if (activeIndex > 0) goTo(activeIndex - 1);
   }, [activeIndex, goTo]);
 
-  // Keep activeIndex in sync when the user swipes manually.
-  // useCallback gives a stable identity, satisfying FlatList's requirement
-  // that this prop never changes after mount.
   const onViewableItemsChanged = useCallback(
     ({ viewableItems }: { viewableItems: { index: number | undefined }[] }) => {
       if (viewableItems.length > 0 && viewableItems[0].index != null) {
@@ -158,7 +145,6 @@ export default function OnboardingScreen() {
     []
   );
 
-  // ── render slide ─────────────────────────────────────────────────────────────
   const renderItem = useCallback(({ item }: { item: Slide }) => {
     return (
       <View style={styles.slide}>
@@ -174,14 +160,12 @@ export default function OnboardingScreen() {
           </LinearGradient>
         </View>
 
-        {/* Text */}
         <Text style={styles.title}>{item.title}</Text>
         <Text style={styles.body}>{item.body}</Text>
       </View>
     );
   }, []);
 
-  // ── main render ──────────────────────────────────────────────────────────────
   return (
     <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
       {/* Top bar: step counter + Skip */}
@@ -194,7 +178,6 @@ export default function OnboardingScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Pager */}
       <FlatList
         ref={flatListRef}
         data={SLIDES}
@@ -214,7 +197,6 @@ export default function OnboardingScreen() {
         style={styles.pager}
       />
 
-      {/* Bottom area: dots + buttons */}
       <View style={styles.bottomArea}>
         <Dots total={SLIDES.length} activeIndex={activeIndex} onPress={goTo} />
 
@@ -230,7 +212,6 @@ export default function OnboardingScreen() {
             <Text style={styles.backText}>Back</Text>
           </TouchableOpacity>
 
-          {/* Next / Get Started */}
           <TouchableOpacity
             onPress={handleNext}
             activeOpacity={0.85}
@@ -261,15 +242,12 @@ export default function OnboardingScreen() {
   );
 }
 
-// ─── Styles ───────────────────────────────────────────────────────────────────
-
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: Colors.background,
   },
 
-  // Top bar
   topBar: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -289,7 +267,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 
-  // Pager / slide
   pager: {
     flex: 1,
   },
@@ -302,7 +279,6 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.lg,
   },
 
-  // Illustration
   illustrationContainer: {
     marginBottom: Spacing.xl + 8,
     ...Shadows.raised,
@@ -315,7 +291,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 
-  // Slide text
   title: {
     ...Typography.title,
     fontSize: 26,
@@ -330,7 +305,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
 
-  // Bottom area
   bottomArea: {
     paddingHorizontal: Spacing.lg,
     paddingBottom: Platform.OS === "android" ? Spacing.lg : Spacing.md,
@@ -338,7 +312,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
 
-  // Dots
   dotsRow: {
     flexDirection: "row",
     justifyContent: "center",
@@ -359,7 +332,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border,
   },
 
-  // Buttons
   buttonRow: {
     flexDirection: "row",
     alignItems: "center",

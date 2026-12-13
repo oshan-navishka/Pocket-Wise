@@ -48,20 +48,15 @@ export default function ForgotPasswordScreen() {
     setLoading(true);
     try {
       await sendPasswordResetEmail(auth, email.trim());
-      // Always show the success state regardless of whether the email
-      // is registered — this prevents account enumeration.
       setSent(true);
       setError("");
     } catch (err) {
-      // Surface only safe, non-enumeration errors (e.g. network failures,
-      // invalid email format rejected by Firebase).
       setError(getResetErrorMessage(err));
     } finally {
       setLoading(false);
     }
   };
 
-  // ── Success state ────────────────────────────────────────────────────────────
   if (sent) {
     return (
       <KeyboardAvoidingView style={styles.container}>
@@ -102,7 +97,6 @@ export default function ForgotPasswordScreen() {
     );
   }
 
-  // ── Default state ────────────────────────────────────────────────────────────
   return (
     <KeyboardAvoidingView
       style={styles.container}
@@ -197,7 +191,6 @@ const styles = StyleSheet.create({
     shadowRadius: 16,
     elevation: 4,
   },
-  // Success state
   successIcon: {
     alignItems: "center",
     marginBottom: Spacing.md,
@@ -213,7 +206,6 @@ const styles = StyleSheet.create({
     color: Colors.primary,
     fontWeight: "600",
   },
-  // Shared
   title: {
     ...Typography.section,
     fontSize: 22,

@@ -6,7 +6,6 @@ import { useAuth } from "../context/AuthContext";
 export default function Index() {
   const { user, profile, loading } = useAuth();
 
-  // Wait for Firebase auth state and the initial Firestore profile snapshot.
   if (loading || (user && !profile)) {
     return (
       <View style={styles.container}>
@@ -16,9 +15,6 @@ export default function Index() {
   }
 
   if (!user) return <Redirect href="/login" />;
-
-  // profile.hasSeenOnboarding is false only for newly registered users.
-  // Existing users whose documents lack the field default to true in AuthContext.
   if (profile?.hasSeenOnboarding === false) {
     return <Redirect href={"/onboarding" as any} />;
   }
