@@ -15,10 +15,6 @@ export interface VerifiedUser {
   email?: string;
 }
 
-/**
- * Verifies a Firebase ID token from the Authorization: Bearer header
- * via Firebase Identity Toolkit so it works in both Node and WinterCG runtimes.
- */
 export async function verifyFirebaseRequest(
   request: Request
 ): Promise<VerifiedUser> {

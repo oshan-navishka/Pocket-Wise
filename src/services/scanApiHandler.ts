@@ -1,10 +1,6 @@
 import { ScannerHttpError } from "./geminiScannerServer";
 import { AuthError, verifyFirebaseRequest } from "./serverAuth";
 
-/**
- * Shared request wrapper for Expo Router scan API routes:
- * verifies Firebase Auth, parses JSON body, and maps domain/auth errors cleanly.
- */
 export async function handleScanPost<TBody, TResult>(
   request: Request,
   runner: (body: TBody) => Promise<TResult>

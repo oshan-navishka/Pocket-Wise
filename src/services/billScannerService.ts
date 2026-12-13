@@ -89,7 +89,6 @@ function resolveApiUrl(path: string): string {
     return `${configuredOrigin.replace(/\/$/, "")}${path}`;
   }
 
-  // In development (Expo CLI / Metro) and on web, relative paths resolve to the active origin.
   return path;
 }
 
