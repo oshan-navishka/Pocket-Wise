@@ -41,6 +41,8 @@ This command will move the starter code to the **example** directory and create 
 - If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
 - Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
 
+  #### Get APK [APK Download](https://expo.dev/accounts/oshan_navishka/projects/PocketWise/builds/8224e2e0-486c-4ef8-a07d-4bf9667e7b1c)
+
 ## Learn more
 
 To learn more about developing your project with Expo, look at the following resources:
